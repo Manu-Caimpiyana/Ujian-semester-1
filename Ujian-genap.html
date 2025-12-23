@@ -1,0 +1,79 @@
+<html>
+	<head>
+		<title>Asesmen Akhir</title>
+	</head>
+	<body>
+		<script>
+			let jumlahTransaksi = prompt("Masukkan total transaksi yang diinginkan")
+			let arrDataTransaksi = []
+			let arrTotalDiskon = []
+			let arrPendapatan = []
+			let Diskon = 0
+			let pembayaranAkhir = 0
+			let totalHarga
+			let totalDiskon = 0
+			let totalPendapatan = 0
+			
+			
+			
+			for(let i = 1; i <= jumlahTransaksi; i++){
+				let jenisBaju = prompt(`Masukkan jenis baju ke-${i}`)
+				let hargaSatuan = parseFloat(prompt("Masukkan harga satuan"))
+				let jumlahBaju = parseFloat(prompt("Masukkan jumlah baju yang dibeli"))
+				let sesi = prompt("Masukkan sesi")
+				
+				totalHarga = hargaSatuan * jumlahBaju
+				
+				
+				
+				if(sesi === "pagi"){
+					if(jumlahBaju <= 10){
+						Diskon = 0
+					}else if(jumlahBaju >= 11 && jumlahBaju <= 20){
+						Diskon = (jumlahBaju % 10) * hargaSatuan * 0.05 + (jumlahBaju - (jumlahBaju % 10) * hargaSatuan * 0.1)
+					}else if(jumlahBaju > 20){
+						Diskon = (jumlahBaju % 20) * hargaSatuan * 0.22 + (jumlahBaju - (jumlahBaju % 20) - 10) * hargaSatuan * 0.12 + (jumlahBaju - (jumlahBaju % 20) - 10) * hargaSatuan * 0.22
+					}
+				}else if(sesi === "siang"){
+					Diskon = 0
+				}else if(sesi === "malam"){
+					if(jumlahBaju <= 10){
+						Diskon = totalHarga * 0.05
+					}else if(jumlahBaju >= 11 && jumlahBaju <= 20){
+						Diskon = (jumlahBaju % 10) * hargaSatuan * 0.25 + (jumlahBaju - (jumlahBaju % 10) * hargaSatuan * 0.18)
+					}else if(jumlahBaju > 20){
+						Diskon = ((jumlahBaju - 20) * hargaSatuan * 0.35) + ((jumlahBaju - 20) * hargaSatuan * 0.25)
+						+ ((jumlahBaju - 20) * hargaSatuan * 0.15)
+					}
+				}
+				
+				pembayaranAkhir = totalHarga - Diskon
+				
+				arrDataTransaksi.push(`====Transaksi ke${i}====`,`Jenis baju : ${jenisBaju}`, `Harga satuan : ${hargaSatuan}`, `Total harga : ${totalHarga}`, `Diskon : ${Diskon}`, `Harus bayar : ${pembayaranAkhir}`, `Sesi : ${sesi} `)
+				
+				arrTotalDiskon.push(Diskon)
+				
+				arrPendapatan.push(pembayaranAkhir)
+				
+			}
+			
+			for(a = 0; a < arrDataTransaksi.length; a++){
+				console.log(arrDataTransaksi[a])
+			}
+			
+			for(b = 0; b < arrPendapatan.length; b++){
+				totalDiskon += arrTotalDiskon[b]
+				totalPendapatan += arrPendapatan[b]
+			}
+			
+			let rataRatapendapatan = totalPendapatan / arrPendapatan.length
+			
+			console.log(`====Rekap Penjualan====`)
+			console.log(`Jumlah transaksi : ${jumlahTransaksi}`)
+			console.log(`Total diskon : ${totalDiskon}`)
+			console.log(`Total Pendapatan : ${totalPendapatan}`)
+			console.log(`Rata-rata pendapatan : ${rataRatapendapatan}`)
+			
+		</script>
+	</body>
+</html>
