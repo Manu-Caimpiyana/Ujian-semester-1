@@ -17,6 +17,7 @@
 			
 			
 			for(let i = 1; i <= jumlahTransaksi; i++){
+				// Input
 				let jenisBaju = prompt(`Masukkan jenis baju ke-${i}`)
 				let hargaSatuan = parseFloat(prompt("Masukkan harga satuan"))
 				let jumlahBaju = parseFloat(prompt("Masukkan jumlah baju yang dibeli"))
@@ -24,50 +25,66 @@
 				
 				totalHarga = hargaSatuan * jumlahBaju
 				
-				
-				
+				// sesi pagi condition
 				if(sesi === "pagi"){
 					if(jumlahBaju <= 10){
 						Diskon = 0
 					}else if(jumlahBaju >= 11 && jumlahBaju <= 20){
-						Diskon = (jumlahBaju % 10) * hargaSatuan * 0.05 + (jumlahBaju - (jumlahBaju % 10) * hargaSatuan * 0.1)
+						Diskon = 
+							(jumlahBaju % 10) * hargaSatuan * 0.10 + 
+							(jumlahBaju - (jumlahBaju % 10) * hargaSatuan * 0.05)
 					}else if(jumlahBaju > 20){
-						Diskon = (jumlahBaju % 20) * hargaSatuan * 0.22 + (jumlahBaju - (jumlahBaju % 20) - 10) * hargaSatuan * 0.12 + (jumlahBaju - (jumlahBaju % 20) - 10) * hargaSatuan * 0.22
+						Diskon = 	
+							((jumlahBaju % 20) * hargaSatuan * 0.25) + 
+							((jumlahBaju - 20) * hargaSatuan * 0.15) + 
+							((jumlahBaju - 20) * hargaSatuan * 0.07)
 					}
+				// sesi siang condition
 				}else if(sesi === "siang"){
 					Diskon = 0
+				// sesi malam condition
 				}else if(sesi === "malam"){
 					if(jumlahBaju <= 10){
-						Diskon = totalHarga * 0.05
+						Diskon = 
+							totalHarga * 0.05
 					}else if(jumlahBaju >= 11 && jumlahBaju <= 20){
-						Diskon = (jumlahBaju % 10) * hargaSatuan * 0.25 + (jumlahBaju - (jumlahBaju % 10) * hargaSatuan * 0.18)
+						Diskon = 
+							(jumlahBaju % 10) * hargaSatuan * 0.25 + 
+							(jumlahBaju - (jumlahBaju % 10) * hargaSatuan * 0.15)
 					}else if(jumlahBaju > 20){
-						Diskon = ((jumlahBaju - 20) * hargaSatuan * 0.35) + ((jumlahBaju - 20) * hargaSatuan * 0.25)
-						+ ((jumlahBaju - 20) * hargaSatuan * 0.15)
+						Diskon = 
+							((jumlahBaju % 20) * hargaSatuan * 0.35) + 
+							((jumlahBaju - 20) * hargaSatuan * 0.25) + 	
+							((jumlahBaju - 20) * hargaSatuan * 0.15)
 					}
 				}
 				
+				// Total pembayaran
 				pembayaranAkhir = totalHarga - Diskon
 				
 				arrDataTransaksi.push(`====Transaksi ke${i}====`,`Jenis baju : ${jenisBaju}`, `Harga satuan : ${hargaSatuan}`, `Total harga : ${totalHarga}`, `Diskon : ${Diskon}`, `Harus bayar : ${pembayaranAkhir}`, `Sesi : ${sesi} `)
 				
+				// push diskon dan total pembayaran ke array
 				arrTotalDiskon.push(Diskon)
-				
 				arrPendapatan.push(pembayaranAkhir)
 				
 			}
 			
+			// output data transaksi array
 			for(a = 0; a < arrDataTransaksi.length; a++){
 				console.log(arrDataTransaksi[a])
 			}
 			
+			// menghitung jumlah diskon dan jumlah pendapatan
 			for(b = 0; b < arrPendapatan.length; b++){
 				totalDiskon += arrTotalDiskon[b]
 				totalPendapatan += arrPendapatan[b]
 			}
 			
+			// menghitung rata-rata pendapatan
 			let rataRatapendapatan = totalPendapatan / arrPendapatan.length
-			
+
+			// output rekap penjualan
 			console.log(`====Rekap Penjualan====`)
 			console.log(`Jumlah transaksi : ${jumlahTransaksi}`)
 			console.log(`Total diskon : ${totalDiskon}`)
